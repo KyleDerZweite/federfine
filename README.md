@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/readme/icon.png" width="80" height="80" alt="federfine feather" /></p>
+<p align="center"><img src="./assets/icon.png" width="80" height="80" alt="federfine feather" /></p>
 
 <h1 align="center">federfine</h1>
 

@@ -12,8 +12,9 @@ fmt:
     .venv/bin/ruff format .
 build:
     python3 -m compileall -q federfine tests
-check: lint test
-check-all: check build dev
+check-changed: lint test
+alias check := check-changed
+check-all: check-changed build dev
 clean:
     rm -rf __pycache__ .ruff_cache
 
