@@ -5,7 +5,7 @@ requires-python = ">=3.11"
 dependencies = [
     "huggingface-hub>=0.35,<2",
     "json-repair>=0.61,<1",
-    "pyarrow>=20,<24",
+    "pyarrow>=26.0.1,<27",
     "skillopt",
 ]
 
