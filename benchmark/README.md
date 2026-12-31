@@ -230,6 +230,9 @@ there is no GitHub Pages deployment. The workflow never uploads `data/` or raw
 
 ## Checks
 
+From the repository root, `just check-benchmark` runs the locked Python tests
+and the site syntax check. From this directory, run the commands directly:
+
 ```sh
 uv run --locked python -m unittest discover -s tests -v
 node --check site/app.js

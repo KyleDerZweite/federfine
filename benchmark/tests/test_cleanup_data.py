@@ -1,7 +1,13 @@
+import random
 import unittest
 from pathlib import Path
 
-from federbench.cleanup_data import CORRUPTIONS, generate_pairs, load_seed
+from federbench.cleanup_data import (
+    CORRUPTIONS,
+    _corrupt_digits_to_words,
+    generate_pairs,
+    load_seed,
+)
 
 SEED_FILE = Path(__file__).resolve().parent.parent / "federbench" / "cleanup_seed.jsonl"
 
@@ -36,6 +42,10 @@ class CleanupDataTest(unittest.TestCase):
         for pair in corrections:
             self.assertIn("3 Instanzen", pair["reference"])
             self.assertIn("äh nein", pair["raw"])
+
+    def test_digit_corruption_preserves_surrounding_punctuation(self):
+        result = _corrupt_digits_to_words("Wert (3) Ende.", random.Random(0), "de")
+        self.assertEqual(result, "Wert (drei) Ende.")
 
 
 if __name__ == "__main__":
