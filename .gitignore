@@ -48,3 +48,4 @@ checkpoints/
 
 !experiments/contrast.jsonl
 !experiments/literals.jsonl
+!benchmark/federbench/cleanup_seed.jsonl

@@ -14,6 +14,8 @@ build:
     python3 -m compileall -q federfine tests
 check: lint test
 check-all: check build dev
+check-benchmark:
+	cd benchmark && uv run --locked python -m unittest discover -s tests -v && node --check site/app.js
 clean:
     rm -rf __pycache__ .ruff_cache
 

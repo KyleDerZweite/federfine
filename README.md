@@ -158,9 +158,12 @@ and cannot estimate performance on unseen dictation.
 
 ## Development
 
-Run `just setup check-all` for the same offline evaluation and checks as CI.
-Setup downloads Ruff. See the [development guide](docs/operations/00_development.md)
-and [architecture](docs/internals/01_architecture.md).
+Run `just setup check-all` for the root project's offline evaluation and
+checks. Setup downloads Ruff. The benchmark subproject has its own locked uv
+environment; run `just check-benchmark` for its unit tests and site syntax
+check. CI runs both sets of checks. See the
+[development guide](docs/operations/00_development.md) and
+[architecture](docs/internals/01_architecture.md).
 
 ## Community
 

@@ -1,5 +1,9 @@
 name: Checks
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,3 +16,16 @@ jobs:
           python-version-file: .python-version
       - uses: extractions/setup-just@v4
       - run: just setup check-all
+
+  benchmark:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.10"
+      - uses: extractions/setup-just@v4
+      - run: just check-benchmark

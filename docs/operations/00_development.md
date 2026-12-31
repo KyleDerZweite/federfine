@@ -4,6 +4,11 @@ Use Python with venv and Just. Run `just setup` per checkout, then
 `just dev` for the copy baseline. Run `just fmt` and `just check-all`
 before pushing. The default run needs no GPU, server or credentials.
 
+The `benchmark/` subproject has its own locked uv environment. When changing
+it, run `just check-benchmark` from the repository root, or run the commands
+listed in `benchmark/README.md` from `benchmark/`. CI runs both the root and
+benchmark checks.
+
 Use the [model commands](../../README.md#quick-start) for manual comparisons.
 Connection refused means the selected server is unavailable on loopback.
 Use a local model with thinking disabled and a matching chat template.

@@ -178,12 +178,11 @@ def _corrupt_digits_to_words(text, rng, lang):
         return None
     index = rng.choice(candidates)
     token = tokens[index]
-    trailing = (
-        token[len(_strip_token(token)) :]
-        if not token.startswith(_strip_token(token))
-        else token[len(_strip_token(token)) :]
-    )
-    tokens[index] = NUMBER_WORDS[lang][int(_strip_token(token))] + trailing
+    core = _strip_token(token)
+    punctuation = ".,!?;:\"'()"
+    leading = token[: len(token) - len(token.lstrip(punctuation))]
+    trailing = token[len(leading) + len(core) :]
+    tokens[index] = leading + NUMBER_WORDS[lang][int(core)] + trailing
     return " ".join(tokens)
 
 
