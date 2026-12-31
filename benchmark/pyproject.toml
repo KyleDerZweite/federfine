@@ -3,9 +3,9 @@ name = "feder-benchmark"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "huggingface-hub>=0.35,<2",
-    "json-repair>=0.61,<1",
-    "pyarrow>=20,<24",
+    "huggingface-hub>=2.8.0,<3",
+    "json-repair>=0.64.11,<1",
+    "pyarrow>=27.0.0,<28",
     "skillopt",
 ]
 
